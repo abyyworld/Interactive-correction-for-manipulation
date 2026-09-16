@@ -1,0 +1,15 @@
+{
+  "what": "Policy error on the expert's state distribution against its own, same policy and same expert.",
+  "strategy": "onset",
+  "checkpoint": "runs/degradation/train_onset/checkpoint.pt",
+  "command": "icm-dagger -o runs/degradation --collect 200 --eval 250 --trace-accuracy 0.35 --seed 0",
+  "state_key": "privileged",
+  "nearest_neighbour_note": "Leave-one-episode-out. Excluding only the point itself lets the previous frame of the same trajectory serve as its own neighbour, which makes the bound far too strong.",
+  "expert_states": 0.082844032380977,
+  "policy_states": 0.385215175193364,
+  "nearest_neighbour": 0.268622450448162,
+  "n_expert_states": 1737,
+  "n_policy_states": 2405,
+  "episodes": 25,
+  "ratio": 4.649884416802227
+}

@@ -223,6 +223,25 @@ def run_degradation_experiment(
             print(f"        {name}: {ev}", flush=True)
 
     env.close()
+
+    # Coverage is quoted in the README beside the success column, but it lived
+    # only in a plotting helper that walks the per-episode recordings, and
+    # those run to gigabytes and are not committed. That made it the one column
+    # a reader could not check without repeating the whole experiment. Fold it
+    # into the artefact the run already writes.
+    from ..eval.plots import correction_start_coverage
+
+    try:
+        coverage = correction_start_coverage(out_root)
+    except Exception as exc:  # noqa: BLE001
+        # A missing coverage number is worth a note, not a lost experiment: the
+        # success rates above took hours to produce.
+        coverage = {}
+        if progress:
+            print(f"[coverage] unavailable: {type(exc).__name__}: {exc}", flush=True)
+    for name, entry in results.items():
+        entry["correction_start_coverage"] = coverage.get(name)
+
     report = {"config": cfg.to_dict(), "results": results, "comparisons": _pairwise(results)}
     (out_root / "degradation.json").write_text(json.dumps(report, indent=2, default=float))
     return report

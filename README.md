@@ -229,11 +229,33 @@ reliably corrects the states that caused the failure. It did not.
 | `oracle` | true cause | 41.0% | 20.8% [16.2, 26.3] |
 | `symptom` | first visible | 27.1% | 11.2% [7.9, 15.7] |
 
-† The coverage column is computed by `plots.correction_start_coverage()` from
-the per-episode recordings, which are not committed (they run to gigabytes), so
-it is the one column here that needs a rerun to check. It also does not rank the
-way the success column does: it puts `oracle` above `stated` while success puts
-`stated` above `oracle`.
+† Coverage is now written into `results/degradation.json` by the run itself,
+so it no longer depends on the per-episode recordings, which are not committed
+because they run to gigabytes. It does not rank the way the success column
+does: it puts `oracle` above `stated` while success puts `stated` above
+`oracle`, which is the point of showing it.
+
+**Reproduction, September 2026.** The experiment was re-run from this commit on
+CPU under torch 2.14, same seed and same flags. The coverage column reproduces
+(87.2, 26.1, 34.0, 41.0 against the 87.8, 27.1, 34.6, 41.0 above). The success
+column partly does not:
+
+| strategy | published | re-run | intervals overlap |
+|---|---|---|---|
+| `onset` | 69.6% | 56.4% [50.2, 62.4] | no |
+| `stated` | 22.0% | 19.2% [14.8, 24.5] | yes |
+| `oracle` | 20.8% | 9.2% [6.2, 13.4] | no |
+| `symptom` | 11.2% | 10.4% [7.2, 14.8] | yes |
+
+The ordering survives and `onset` still wins by a wide margin, so Result 1
+stands. Result 2 changes in strength rather than direction: published, `stated`
+and `oracle` were within 1.2 points with overlapping intervals; on the re-run
+`stated` beats `oracle` by 10 points and the intervals separate. Perfect
+knowledge of the true cause did not help, which is the same conclusion, held
+more firmly than the published run supported. A single re-run on a different
+torch is not proof the published numbers were wrong, and this experiment has no
+seed-variance study behind it, so the honest reading is that the absolute
+success rates here are less stable than four significant figures imply.
 
 **`stated` vs `oracle`: +1.2 points, confidence intervals overlapping.** Giving
 the system perfect knowledge of the true cause did not measurably beat a
@@ -340,15 +362,23 @@ Stated plainly, because the difference matters:
    known exactly. A learned policy fails in messier ways.
 3. **Behaviour cloning alone does not solve this task**, at 200 or 800
    demonstrations. Not for lack of fit: the policy predicts the expert's action
-   to 0.052 mean L1, better than a 1-nearest-neighbour bound of 0.116. Those
-   figures come from the recordings rather than from a committed artefact, so
-   unlike every other number in this README they cannot be checked without a
-   rerun. The failure is distribution shift, and it is measurable directly:
+   to 0.083 mean L1, well inside a leave-one-episode-out nearest-neighbour
+   bound of 0.269. The failure is distribution shift, and it is measurable
+   directly:
 
    | states the error is measured on | mean action L1 |
    |---|---|
-   | states the **expert** visits (the training distribution) | **0.052** |
-   | states the **policy** visits when driving | **0.239** (4.6×) |
+   | states the **expert** visits (the training distribution) | **0.083** |
+   | states the **policy** visits when driving | **0.385** (4.6×) |
+
+   Measured by `icm.eval.distribution_shift`, which drives the expert and asks
+   the policy, then drives the policy and asks the expert: same policy, same
+   expert, two state distributions. Committed as
+   [`results/distribution_shift.json`](results/distribution_shift.json). The
+   nearest-neighbour bound excludes the whole source episode, not just the
+   point itself; at 20 Hz the previous frame is nearly the same state with
+   nearly the same action, and leaving only the point out makes the bound
+   look four times stronger than it is.
 
    A policy that fits its training data well and is 4.6× worse wherever it
    actually goes is the textbook case for interactive correction — which is what
