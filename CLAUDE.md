@@ -69,7 +69,7 @@ docs/             study-design.md is the full experimental write-up
 ```bash
 make install                 # numpy + mujoco + pytest only
 make assets                  # Panda meshes, pinned commit, ~33 MB
-make test                    # 86 tests, ~2 min
+make test                    # 84 tests, ~2 min (7 skip without torch and matplotlib)
 make lint
 make torch-cpu               # PyTorch is an optional extra, not a dependency
 make study                   # attribution study

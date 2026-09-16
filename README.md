@@ -77,7 +77,7 @@ up containing no supervision for it. See
 | quantity | value |
 |---|---|
 | scripted expert baseline | 100/100 episodes |
-| IK accuracy over 200 workspace poses | 200/200 converged, max error 0.2 mm |
+| IK accuracy over 40 workspace poses | 40/40 converged, max error 0.2 mm |
 | fault detection by the supervisor | 90–97% per fault type |
 | episodes rescued by correction | 0% → 53–95% depending on fault |
 | unnecessary interventions on 40 healthy episodes | **0** |
@@ -89,7 +89,7 @@ up containing no supervision for it. See
 
 ```
 scene + IK ──► scripted expert ──► fault injection ──► supervisor ──► recorder
-   100%           100/100           6 fault types      detects 20/20    ↓
+   100%           100/100           6 fault types     detects 225/240   ↓
                                                                    corrections
                                                                         ↓
                         evaluation ◄── BC policy ◄── rewind + credit assignment
@@ -124,7 +124,7 @@ git clone https://github.com/abyyworld/Interactive-correction-for-manipulation
 cd Interactive-correction-for-manipulation
 make install      # venv + project. numpy, mujoco, pytest. That is all.
 make assets       # Panda meshes, pinned commit, ~33 MB
-make test         # 73 tests
+make test         # 84 tests (7 skip without torch and matplotlib)
 make study        # the attribution study + an HTML report
 ```
 
@@ -188,7 +188,7 @@ Three attributions are recorded separately, and keeping them apart matters:
   backwards past the symptom.
 
 Measured by onset alone the result is *backwards* — immediate faults appear
-100% misattributed and delayed ones 77%. The reason is that after a dropped
+100% misattributed and delayed ones 81.3%. The reason is that after a dropped
 object the phase tracker correctly reverts to `approach`, so for approach-caused
 faults the takeover phase accidentally matches. By symptom phase the picture
 inverts and makes sense.
@@ -222,12 +222,18 @@ reliably corrects the states that caused the failure. It did not.
   <img src="docs/media/degradation.png" alt="Policy success by credit assignment strategy" width="600">
 </p>
 
-| strategy | rewinds to | corrections starting in `approach` | policy success (n=250) |
+| strategy | rewinds to | corrections starting in `approach`† | policy success (n=250) |
 |---|---|---|---|
 | `onset` | takeover step | **87.8%** | **69.6%** [63.6, 75.0] |
 | `stated` | blamed phase | 34.6% | 22.0% [17.3, 27.5] |
 | `oracle` | true cause | 41.0% | 20.8% [16.2, 26.3] |
 | `symptom` | first visible | 27.1% | 11.2% [7.9, 15.7] |
+
+† The coverage column is computed by `plots.correction_start_coverage()` from
+the per-episode recordings, which are not committed (they run to gigabytes), so
+it is the one column here that needs a rerun to check. It also does not rank the
+way the success column does: it puts `oracle` above `stated` while success puts
+`stated` above `oracle`.
 
 **`stated` vs `oracle`: +1.2 points, confidence intervals overlapping.** Giving
 the system perfect knowledge of the true cause did not measurably beat a
@@ -334,8 +340,10 @@ Stated plainly, because the difference matters:
    known exactly. A learned policy fails in messier ways.
 3. **Behaviour cloning alone does not solve this task**, at 200 or 800
    demonstrations. Not for lack of fit: the policy predicts the expert's action
-   to 0.052 mean L1, better than a 1-nearest-neighbour bound of 0.116. The
-   failure is distribution shift, and it is measurable directly:
+   to 0.052 mean L1, better than a 1-nearest-neighbour bound of 0.116. Those
+   figures come from the recordings rather than from a committed artefact, so
+   unlike every other number in this README they cannot be checked without a
+   rerun. The failure is distribution shift, and it is measurable directly:
 
    | states the error is measured on | mean action L1 |
    |---|---|

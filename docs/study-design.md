@@ -97,7 +97,7 @@ intervention with no root cause. The rate is now **0/40**.
 | **stated** | the phase the supervisor names | a system that asks |
 
 Separating them was necessary, not tidy. Measured by onset alone, immediate
-faults appear **100%** misattributed and delayed ones **77%** — backwards. The
+faults appear **100%** misattributed and delayed ones **81.3%** — backwards. The
 cause: after a dropped object the phase tracker correctly reverts to `approach`,
 so for approach-caused faults the takeover phase *accidentally* matches the root
 cause. Measured by symptom phase the picture inverts and makes sense.

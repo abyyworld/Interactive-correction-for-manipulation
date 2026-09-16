@@ -81,11 +81,11 @@ study: ## Run the error-attribution study and write an HTML report
 
 .PHONY: sweep
 sweep: ## Sweep supervisor tracing accuracy
-	$(BIN)/python -m icm.cli.study -o $(RUNS)/sweep -n 25 --controls 10 --sweep 0.0 0.25 0.5 0.75 1.0
+	$(BIN)/python -m icm.cli.study -o $(RUNS)/sweep -n 18 --controls 6 --sweep 0.0 0.25 0.5 0.75 1.0
 
 .PHONY: degradation
 degradation: ## Measure what misattribution costs the trained policy
-	$(BIN)/python -m icm.cli.dagger -o $(RUNS)/degradation --collect 150 --eval 150 --device $(DEVICE)
+	$(BIN)/python -m icm.cli.dagger -o $(RUNS)/degradation --collect 200 --eval 250 --device $(DEVICE)
 
 .PHONY: degradation-controlled
 degradation-controlled: ## Same, with a shared demo pool so coverage is held fixed
