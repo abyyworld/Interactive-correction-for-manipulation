@@ -76,7 +76,7 @@ up containing no supervision for it. See
 
 | quantity | value |
 |---|---|
-| scripted expert baseline | 100/100 episodes |
+| scripted expert on healthy episodes | 40/40 succeed with no intervention (the `none` control in `summary.json`); `make expert` runs 100 more, output not committed |
 | IK accuracy over 40 workspace poses | 40/40 converged, max error 0.2 mm (the sweep in `tests/test_ik.py`, which asserts under 1 mm) |
 | fault detection by the supervisor | 90 to 97.5% per fault type |
 | faulted episodes that succeed after correction | 53 to 95% depending on fault |
