@@ -1,6 +1,6 @@
 """The figures are part of the deliverable, so a broken one should fail CI.
 
-These do not check what the plots look like — only that each builder consumes a
+These do not check what the plots look like: only that each builder consumes a
 report of the shape the study actually writes and produces a file. That is
 enough to catch the failure mode that matters here: a schema drift in the
 report silently breaking figure generation long after the run finished.

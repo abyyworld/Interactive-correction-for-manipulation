@@ -40,7 +40,15 @@ that caused it:
 
 These two produce *visually identical* failures: the object falls out during
 the lift. Only the true cause differs, so the gap cannot be explained by the
-failures looking different. n=36 each.
+failures looking different. n=36 each (the detected episodes out of 40).
+
+Where these come from: n and detection lag are the `per_root_phase` entries for
+grasp and lift in `results/summary.json`, and the 0.0% for `lift_slip` follows
+from the `immediate` row below, since `lift_slip` is one of its two faults. The
+committed file does not break out `weak_grip` on its own: it holds it only
+inside the `delayed` row (89.3% over `weak_grip` and `grasp_offset` together).
+The 100.0% is the per-fault figure from the same `make study` run, as drawn in
+the figure above.
 
 Across all six fault types, grouped by how far the symptom is from the cause
 (n=280 episodes, supervisor tracing accuracy 0.35):
@@ -89,7 +97,7 @@ up containing no supervision for it. See
 
 ```
 scene + IK ──► scripted expert ──► fault injection ──► supervisor ──► recorder
-   100%           100/100           6 fault types     detects 225/240   ↓
+  40/40 IK         40/40            6 fault types     detects 225/240   ↓
                                                                    corrections
                                                                         ↓
                         evaluation ◄── BC policy ◄── rewind + credit assignment
@@ -97,7 +105,8 @@ scene + IK ──► scripted expert ──► fault injection ──► supervi
 
 * **Environment**: Franka Panda, RGB-D cameras (wrist + scene), four labelled
   phases, and *bit-exact* state snapshot/restore.
-* **Scripted expert**: 100% success. Not the deliverable; the instrument.
+* **Scripted expert**: 40/40 healthy episodes succeed with no intervention
+  (`results/summary.json`). Not the deliverable; the instrument.
 * **Fault injection**: six faults with known root-cause phase, spanning
   immediate to very delayed consequences.
 * **Synthetic supervisor**: detects failures from observable state only, with a

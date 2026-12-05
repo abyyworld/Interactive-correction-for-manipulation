@@ -1,7 +1,7 @@
 """Task phase definitions and a state-based phase tracker.
 
-Phases are the unit of analysis for the whole project. The research question —
-"when the human intervenes at step 3, was the actual error at step 1?" — is only
+Phases are the unit of analysis for the whole project. The research question
+("when the human intervenes at step 3, was the actual error at step 1?") is only
 answerable if there is an unambiguous, controller-agnostic way to say which phase
 the robot was in at any instant.
 
@@ -10,7 +10,7 @@ Two properties matter more than the exact boundaries:
 1. **Controller independence.** The tracker reads only physical state, never a
    script's internal stage counter. A learned policy has no stage counter, and if
    phase labels came from the expert's state machine we could not label policy
-   rollouts at all — which is exactly where interventions happen.
+   rollouts at all: which is exactly where interventions happen.
 2. **Stability.** Phase labels feed credit assignment. A label that flickers
    between LIFT and PLACE for a few frames around a boundary would smear the
    correction window, so transitions require the predicate to hold for several

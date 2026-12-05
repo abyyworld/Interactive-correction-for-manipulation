@@ -1,6 +1,6 @@
 """Behaviour-cloning trainer: resumable, streaming, and quiet about it.
 
-Operational choices are shaped by the target setup — a GPU box left running at
+Operational choices are shaped by the target setup: a GPU box left running at
 home, driven over SSH:
 
 * **Checkpoint on an interval, resume from one flag.** A dropped connection or a

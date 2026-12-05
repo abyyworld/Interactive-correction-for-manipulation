@@ -2,7 +2,7 @@
 
 Everything above this layer (controllers, teleop, policies, the study) talks about
 the robot in terms of a TCP pose and a gripper width. Keeping the index
-bookkeeping — which qpos entry is joint 4, which actuator drives the fingers — in
+bookkeeping (which qpos entry is joint 4, which actuator drives the fingers) in
 exactly one place is what stops a whole class of silent off-by-one bugs that
 manifest as "the policy learned nothing".
 """

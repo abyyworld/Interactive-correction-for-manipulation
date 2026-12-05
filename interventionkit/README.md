@@ -3,7 +3,7 @@
 Record, index and analyse **human interventions** in agent rollouts.
 
 When a person supervises a multi-step agent and takes over to correct it, two
-different things get recorded — and they are usually confused with each other:
+different things get recorded, and they are usually confused with each other:
 
 - **where the supervisor intervened** (a timestamp), and
 - **where the agent actually went wrong** (a cause).
@@ -15,8 +15,11 @@ and the agent keeps making it.
 
 `interventionkit` records both, keeps them separate, and measures the gap.
 
+It is not on PyPI. Install it from this repository:
+
 ```bash
-pip install interventionkit
+pip install "git+https://github.com/abyyworld/Interactive-correction-for-manipulation#subdirectory=interventionkit"
+# or, from a clone:  pip install ./interventionkit
 ```
 
 Dependencies: **numpy only**. It installs cleanly beside any RL or robotics
@@ -76,21 +79,21 @@ ik-inspect runs/session1 --episodes 5
 ik-report  runs/session1 -o report.html
 ```
 
-`ik-report` writes a **self-contained** HTML page — charts are inline SVG, so it
+`ik-report` writes a **self-contained** HTML page: charts are inline SVG, so it
 opens anywhere with no CDN, no JavaScript and no network access.
 
 ## What the metrics mean
 
 | metric | question it answers |
 |---|---|
-| `onset_misattribution_rate` | If you credited the correction to the phase the supervisor took over in — as standard HG-DAgger does — how often would you credit the wrong phase? |
+| `onset_misattribution_rate` | If you credited the correction to the phase the supervisor took over in (as standard HG-DAgger does), how often would you credit the wrong phase? |
 | `stated_misattribution_rate` | If you *asked* them instead, how often are they still wrong? Asking costs interaction time; this says whether it buys accuracy. |
 | `mean_detection_lag` | How many steps pass between the error occurring and anyone noticing? |
 | `mean_credit_iou` | How much of the correction window actually overlaps the steps that were wrong? This is what predicts downstream policy damage. |
 | `late_intervention_rate` | How often is the takeover already too late to rescue the episode? |
 
 Ground truth comes from either controlled fault injection (`root_phase`,
-`root_onset_step`) or counterfactual rollout (`pnr_step` — the last step at
+`root_onset_step`) or counterfactual rollout (`pnr_step`: the last step at
 which taking over still saves the episode).
 
 ## Storage layout
@@ -113,7 +116,7 @@ that raises mid-collection is discarded rather than left truncated.
 ## Schema stability
 
 Every record carries `schema_version`. A reader refuses a version it does not
-understand instead of silently misreading fields — a dataset that loads but
+understand instead of silently misreading fields: a dataset that loads but
 means something different is more expensive than one that fails loudly.
 
 ## Status
@@ -121,6 +124,6 @@ means something different is more expensive than one that fails loudly.
 Alpha. The API above is what the [interactive-correction-for-manipulation](https://github.com/abyyworld/Interactive-correction-for-manipulation)
 project uses for its own experiments, so it gets exercised on real runs.
 Issues and PRs welcome, especially from anyone applying it to non-robotics
-agents — the abstraction is deliberately not robot-specific.
+agents: the abstraction is deliberately not robot-specific.
 
 MIT licensed.

@@ -2,7 +2,7 @@
 
 Role in the project
 -------------------
-This is not the deliverable — it is the instrument. It provides three things the
+This is not the deliverable: it is the instrument. It provides three things the
 rest of the work depends on:
 
 1. A baseline success rate the learned policy is measured against.

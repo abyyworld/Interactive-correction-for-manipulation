@@ -12,7 +12,7 @@ Three quantities matter:
 
 ``onset_misattribution_rate``
     How often the phase a supervisor intervened in differs from the phase the
-    error actually originated in. This is *implicit* attribution — what a system
+    error actually originated in. This is *implicit* attribution: what a system
     would infer if it just used the intervention timestamp, which is what
     standard HG-DAgger does.
 

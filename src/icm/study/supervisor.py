@@ -5,8 +5,8 @@ Why simulate a human at all
 The flagship experiment puts a person in VR and measures how they attribute
 errors. That study needs a headset, participants and ethics approval. This model
 is what makes everything *around* it buildable and testable first: it exercises
-the full intervention pipeline, produces reproducible CPU-only results, and —
-most importantly — lets the downstream question be answered as a *function* of
+the full intervention pipeline, produces reproducible CPU-only results, and,
+most importantly, lets the downstream question be answered as a *function* of
 attribution accuracy rather than at a single unknown value.
 
 That last point is the design's whole justification. We do not know what a real

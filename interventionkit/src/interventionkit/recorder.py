@@ -19,7 +19,7 @@ typo in ``actor="polciy"`` would pass a string check. ``policy_step`` and
 ``human_step`` cannot be misspelled without raising.
 
 Segments are tracked live rather than derived at the end, so ``attribute()`` can
-annotate the intervention that is still in progress — which is when a supervisor
+annotate the intervention that is still in progress: which is when a supervisor
 is actually able to say what they think went wrong.
 """
 

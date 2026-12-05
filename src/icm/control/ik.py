@@ -5,7 +5,7 @@ Why DLS and not an analytic solver
 The Panda is 7-DoF: redundant for a 6-DoF Cartesian target, so there is no unique
 analytic solution and closed-form solvers must pick an arbitrary redundancy
 parameter. Damped least squares handles the redundancy naturally, degrades
-gracefully near singularities (which a pseudo-inverse does not — it explodes),
+gracefully near singularities (which a pseudo-inverse does not: it explodes),
 and lets us push the redundant DoF toward a comfortable posture through the
 null space. It is also ~30 lines, so it is easy to reason about when a grasp
 goes wrong.
@@ -77,7 +77,7 @@ def solve_ik(
 ) -> IKResult:
     """Solve for arm joint angles placing ``site_id`` at the target pose.
 
-    Operates **in place** on ``data`` — pass a scratch ``MjData`` if you do not
+    Operates **in place** on ``data``: pass a scratch ``MjData`` if you do not
     want the simulation state disturbed. ``PandaRobot.solve_ik`` does this for you.
 
     Parameters
@@ -95,7 +95,7 @@ def solve_ik(
     rest_qpos
         Posture the null space is biased toward. Without this the redundant DoF
         drifts, and over a long trajectory the elbow slowly winds into a joint
-        limit — a failure that looks like "IK randomly stopped working".
+        limit: a failure that looks like "IK randomly stopped working".
     """
     if dof_indices is None:
         dof_indices = np.arange(7)

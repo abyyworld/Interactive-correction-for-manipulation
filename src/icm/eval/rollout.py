@@ -10,7 +10,7 @@ Every experiment in this project is this loop with different pieces plugged in:
 Writing it once matters more than it looks. The subtle part is the handover:
 which actor a step is attributed to, when the fault stops being applied, and
 when an attribution is captured. Getting that wrong in one of four near-copies
-would produce a dataset that is mislabelled in only some conditions — the kind
+would produce a dataset that is mislabelled in only some conditions: the kind
 of bug that survives right through to the results table.
 """
 

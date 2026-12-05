@@ -4,7 +4,7 @@ Why inject faults at all
 ------------------------
 The research question is whether a supervisor attributes an error to the phase
 it actually came from. Answering it requires knowing the true answer, and on
-organically-failing rollouts nobody does — the "real" cause of a failure is a
+organically-failing rollouts nobody does: the "real" cause of a failure is a
 matter of interpretation, which is precisely the thing under study.
 
 So errors are *introduced deliberately*, at a chosen phase, with a recorded

@@ -8,7 +8,7 @@ Keeping it dependency-light (numpy only) is what makes it reusable.
 Schema stability
 ----------------
 Every episode carries ``schema_version``. Readers refuse versions they do not
-understand rather than silently misinterpreting fields — a dataset that loads
+understand rather than silently misinterpreting fields: a dataset that loads
 but means something different is far more expensive than one that fails loudly.
 """
 
@@ -34,7 +34,7 @@ class InterventionSegment:
 
     ``onset_phase`` is where the supervisor *took over*; ``attributed_phase`` is
     where they said the error actually occurred. The gap between the two is the
-    quantity this whole package exists to measure — a supervisor who intervenes
+    quantity this whole package exists to measure: a supervisor who intervenes
     during LIFT but believes the mistake happened during APPROACH is telling you
     something the intervention timestamp alone cannot.
     """
@@ -147,7 +147,7 @@ def segments_from_actors(
     """Derive intervention segments from a per-step actor label sequence.
 
     Deriving segments rather than asking the caller to declare them means the
-    boundaries can never disagree with the recorded actions — a class of bug that
+    boundaries can never disagree with the recorded actions: a class of bug that
     would silently mislabel which steps are corrections.
     """
     segments: list[InterventionSegment] = []

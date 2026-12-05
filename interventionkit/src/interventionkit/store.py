@@ -15,7 +15,7 @@ RAM.
 * Random access for training goes through a flat (episode, step) index built from
   the sidecars, so a sampler can address any frame without a global load.
 
-The alternative — one giant HDF5 or a single array file — is faster to read but
+The alternative (one giant HDF5 or a single array file) is faster to read but
 makes appending during interactive collection awkward and turns a crash
 mid-session into a corrupted dataset rather than one lost episode.
 """

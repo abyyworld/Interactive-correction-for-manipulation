@@ -3,8 +3,8 @@
 A keyboard, a VR headset and a synthetic supervisor all answer the same three
 questions each control step: *are you taking over right now*, *what action do you
 want*, and *where do you think the error was*. Expressing that as one protocol
-means the DAgger loop is written once and every input device — including the
-simulated one used for reproducible CPU-only studies — drops straight in.
+means the DAgger loop is written once and every input device (including the
+simulated one used for reproducible CPU-only studies) drops straight in.
 
 The action is in the environment's normalised 7-D space, so no device-specific
 rescaling happens in the training loop, where a scaling bug would silently

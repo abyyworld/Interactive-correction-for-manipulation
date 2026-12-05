@@ -26,7 +26,7 @@ things follow, and this repository measures both.
 
 On an organically failing rollout, nobody knows the true cause. "The policy went
 wrong here" is an interpretation, and interpretation is exactly what is under
-study — using it as ground truth would be circular.
+study: using it as ground truth would be circular.
 
 So a fault is introduced **deliberately**, at a chosen phase, with a recorded
 onset step. The supervisor is never told. Their attribution is then scored
@@ -50,7 +50,7 @@ misattributed as often as the delayed faults.
 `weak_grip` and `lift_slip` are a **matched pair** and carry most of the
 argument. Both end with the object falling out during the lift, so the symptom
 is visually identical; only the true cause differs. A difference in attribution
-between them cannot be explained by the failures looking different — the obvious
+between them cannot be explained by the failures looking different: the obvious
 confound for this kind of study.
 
 ### Faults corrupt intent, not output
@@ -59,8 +59,8 @@ An early version added a lateral velocity bias during the lift. It had no effect
 at all: the expert closes the loop on measured TCP position every step and
 corrected the bias away, with 15/15 episodes still succeeding.
 
-A fault has to corrupt what the controller is *trying to do* — its grasp target,
-its chosen object, its grip force — because that is what a mis-generalising
+A fault has to corrupt what the controller is *trying to do* (its grasp target,
+its chosen object, its grip force), because that is what a mis-generalising
 policy actually looks like. Additive noise is recovered from by the next
 timestep and produces no delayed consequence to misattribute.
 
@@ -72,7 +72,7 @@ would describe an unfixable robot rather than a fixable policy.
 
 ### The supervisor
 
-Detection uses only what a person watching the screen could see — an empty
+Detection uses only what a person watching the screen could see: an empty
 gripper rising, an object dropping, the wrong block in the hand, an object
 knocked away, or nothing happening at all. It never reads the injected fault;
 this is asserted structurally by a test that parses the detector's AST and fails
@@ -82,7 +82,7 @@ A fault whose symptom is subtle is therefore detected late *by construction*,
 which is the effect under study rather than something hard-coded.
 
 Every predicate had to survive healthy episodes without firing. Early versions
-fired on 65% of them — a normal release at the goal looks exactly like a dropped
+fired on 65% of them: a normal release at the goal looks exactly like a dropped
 object on speed alone, and a healthy approach legitimately runs 76 steps, so
 thresholding stall on phase duration manufactured interventions where nothing
 was wrong. False positives are not harmless extra data: they record an
@@ -97,12 +97,12 @@ intervention with no root cause. The rate is now **0/40**.
 | **stated** | the phase the supervisor names | a system that asks |
 
 Separating them was necessary, not tidy. Measured by onset alone, immediate
-faults appear **100%** misattributed and delayed ones **81.3%** — backwards. The
+faults appear **100%** misattributed and delayed ones **81.3%**: backwards. The
 cause: after a dropped object the phase tracker correctly reverts to `approach`,
 so for approach-caused faults the takeover phase *accidentally* matches the root
 cause. Measured by symptom phase the picture inverts and makes sense.
 
-This is worth stating because the naive measurement does not merely add noise —
+This is worth stating because the naive measurement does not merely add noise:
 it reverses the sign of the effect.
 
 ---
@@ -138,7 +138,7 @@ is the result worth keeping.
 **First pass.** `stated` (rewind to the phase the supervisor blamed) and `oracle`
 (rewind to the true cause) came out **statistically indistinguishable**: 22.0%
 versus 20.8% over 250 evaluation episodes, intervals overlapping. Meanwhile
-`onset` — the naive strategy with no rewind at all — reached 69.6%, far ahead of
+`onset` (the naive strategy with no rewind at all) reached 69.6%, far ahead of
 every rewinding condition.
 
 The covariate that explained that ranking was not attribution accuracy but where
@@ -170,7 +170,7 @@ reused byte-for-byte, plus its own corrections subsampled to a common budget of
 | `oracle` | true cause | 34.3 steps | 4.4% [2.5, 7.7] |
 
 The ordering inverts. `symptom` moves from worst to best. `oracle` becomes the
-worst of the four, losing to `stated` — its own noisy approximation — by 6.4
+worst of the four, losing to `stated` (its own noisy approximation) by 6.4
 points (*p* = 0.007), and to `onset` by 30.0 points (*p* = 2 × 10⁻¹⁷).
 
 The surviving covariate is rewind depth, and the mechanism is mechanical. The
@@ -178,7 +178,7 @@ rewind is an exact state restore, so the corrective expert takes control at the
 rewind point and flies from there. Rewind 34 steps and the arm is still in a
 state that looks healthy; the expert drives a clean trajectory out of it and the
 episode never enters the state the failure would have produced. The dataset
-therefore contains **no supervision for the failure at all** — it contains
+therefore contains **no supervision for the failure at all**: it contains
 another demonstration. Rewind to the takeover instead, and the first frame of
 the correction *is* the failure state.
 
@@ -207,7 +207,7 @@ opposite of the truth.
 
 ### What is not resolved
 
-`symptom` versus `onset` is +7.6 points at *p* = 0.08 — suggestive, not resolved.
+`symptom` versus `onset` is +7.6 points at *p* = 0.08: suggestive, not resolved.
 Rewinding a few steps before the takeover is plausibly the sweet spot: far enough
 back to catch the failure as it forms, not so far as to step over it. Separating
 those two would need either more evaluation episodes or a deliberate sweep over
@@ -218,7 +218,7 @@ small rewind depths, which this experiment did not run.
 - **Identical episodes.** Seeds, faults, supervisor draws and hyperparameters are
   the same across conditions. Only the rewind target changes.
 - **Matched dataset size.** Rewinding further changes how many corrective frames
-  are produced — and not in the obvious direction: `onset` yields *more*, because
+  are produced, and not in the obvious direction: `onset` yields *more*, because
   recovering from a failure takes longer than doing the task correctly. Every
   dataset is subsampled to the size of the smallest, so "corrected the right
   states" is separated from "had more data". The subsample is drawn uniformly
@@ -253,7 +253,7 @@ small rewind depths, which this experiment did not run.
 Two things, from the two experiments.
 
 **From the attribution result.** Misattribution is driven by *observability*
-rather than causal distance — `wrong_object` is attributed perfectly despite
+rather than causal distance: `wrong_object` is attributed perfectly despite
 having the largest causal gap in the set, because picking the wrong block is
 visible immediately. If that holds for people, the cheapest intervention is not
 asking them to reason harder about causes. It is surfacing failures earlier: a
@@ -262,13 +262,13 @@ the cause. That is what the VR study should test first.
 
 **From the degradation result.** Attribute for analysis; correct at the symptom.
 Knowing that a lift-phase drop was really a grasp-phase error is worth a great
-deal for diagnosis — it tells you what to fix in the policy, the gripper or the
+deal for diagnosis: it tells you what to fix in the policy, the gripper or the
 task design. It is worth negative value as a *rewind target*, because acting on
 it moves the correction off the states the policy actually fails in. The two uses
 of an attribution are separable, and this experiment says only the first pays.
 
 The corollary for anyone building such a system: measure where your corrections
 land before you attribute a difference to their quality. Both offline proxies
-available here — how often the corrections themselves succeed, and held-out loss
-— ranked the strategies in exactly the wrong order, because the protocol changed
+available here (how often the corrections themselves succeed, and held-out loss)
+ranked the strategies in exactly the wrong order, because the protocol changed
 which states were in the dataset and the held-out set moved with it.

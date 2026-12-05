@@ -8,7 +8,7 @@ Makefile exported ``osmesa`` unconditionally) makes the project Linux-only:
 macOS renders through CGL and Windows through WGL, and neither accepts
 ``osmesa``.
 
-So the choice is made here, at import, before any MuJoCo object exists — the
+So the choice is made here, at import, before any MuJoCo object exists: the
 backend is bound at first renderer construction, so setting it later silently
 has no effect. An explicit ``MUJOCO_GL`` set by the user always wins.
 """

@@ -9,7 +9,7 @@ client-side change only.
 
 UDP, not TCP, on purpose. Teleoperation wants the *latest* pose, not every pose.
 A dropped packet should be forgotten, not retransmitted while newer poses queue
-behind it — head-of-line blocking is exactly the failure mode that makes teleop
+behind it: head-of-line blocking is exactly the failure mode that makes teleop
 feel laggy and unusable.
 
 Message format (one JSON object per datagram, UTF-8)::
