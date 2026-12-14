@@ -157,6 +157,10 @@ APPROACH, so the naive rewind happens to produce corrections that begin at the
 start of the task. That is a confound: the conditions differed in how much of
 the task their data covered, not only in where they assigned credit.
 
+**On hold, 14 December 2026.** The success rates in this document are being re-run:
+the evaluation did not clear the gripper's target angle between episodes, and each
+strategy was trained with one seed. Do not cite them until then.
+
 **Second pass, with the confound removed.** Every condition now trains on one
 shared pool of 150 clean demonstrations (11,132 frames), collected once and
 reused byte-for-byte, plus its own corrections subsampled to a common budget of

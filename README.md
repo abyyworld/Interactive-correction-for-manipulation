@@ -22,6 +22,13 @@ This repository measures how often that happens, and what it costs.
 
 ## Results
 
+> **On hold, 14 December 2026: the policy success rates in Results 2 and 3.**
+> `reset()` in `src/icm/envs/pick_place.py` does not clear the gripper's target
+> angle, so it can carry over from one evaluation episode to the next, and each
+> strategy was trained with a single seed. The comparison is being re-run with
+> the fix and five seeds. The tables stay here because they match the committed
+> files in `results/`, but please do not cite them or the ranking until then.
+
 Measured in this repository, reproducible with `make study`. **The supervisor is
 simulated**: see [Honest limitations](#honest-limitations).
 
@@ -72,12 +79,8 @@ drives misattribution is observational, not causal.* The "very delayed" row
 above is that finding: a category defined by causal distance that behaves
 exactly like the immediate one.
 
-**Whether that costs anything** is measured separately, and the answer is the
-most interesting thing here: acting on a *correct* attribution made the policy
-**worse**. Rewinding to the true cause scored 4.4% against 34.4% for not
-rewinding at all, because restoring to the pre-failure state means the corrective
-demonstration never enters the state the failure produced, so the dataset ends
-up containing no supervision for it. See
+**Whether that costs anything** is measured separately, by training a policy on
+each kind of correction. That comparison is being re-run (see the note above). See
 [Result 3](#result-3-with-coverage-held-fixed-rewinding-to-the-cause-is-the-worst-thing-to-do).
 
 **Supporting numbers**
